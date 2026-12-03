@@ -1,13 +1,13 @@
 # Lean 文件
 
-例外集攻关相关的 Lean 形式化，分两批来源。**本会话（2026-12-03）未重编译任何文件** ——
-当前可用内存不足，Lean 只能走 `compile.py` 排队。接手者请自行复编后再引用结论。
+2026-12-03 通过项目 `compile.py` 队列重编译 `ours/OriginWindowBV35.lean`。退出码 0，无占位证明，主定理的公理为 `propext`、`Classical.choice`、`Quot.sound`。新文件 `ChenMarkedPacking.lean` 也已排队编译，退出码 0。其余文件沿用各自的历史记录。
 
 ## `ours/`（我们写的）
 
 | 文件 | 字节 | 内容 |
 |---|---|---|
-| `OriginWindowBV35.lean` | 29951 | 条件性 BV(3/5) ⟹ `R₂(I) ≥ (0.00723562+o(1))U`；`C₀`、`𝔖(N)`、`Iset`、`r2`、`U`、`winCount` 的定义与主定理。上次编译记录：退出码 0、无 `sorry`、只 `import Mathlib`、9 条 `#print axioms` 全为标准公理 |
+| `OriginWindowBV35.lean` | 29615 | `origin_window_of_bv35` 的输入为区间 π 包络 `BV35π` 和在充分大偶数原点窗上一致成立的 `SieveHyp`。后者假设 `r2 ≥ c₀ U + Σ coef·primeErr`，`c₀≥7/1000`。文件内部证明 `mertens_uniform`，见证为 `κ=2C₀>0`。对充分大偶数、`0<A≤4H`、`2A≤N`、`A+H≤N`、`H≥N^(697/800)`，得到窗计数下界，常数可取 `7/32000`。 |
+| `ChenMarkedPacking.lean` | 2197 | `two_groups` 对满足逐前缀容量条件的任意有限列表构造两组；`four_cells_impossible` 核验唯一分解矩阵的秩障碍。两条引理只依赖标准公理。 |
 | `S3_WindowCount.lean` | 9198 | 筛余项恒等式 `sieve_remainder_identity`、单标记上界 `oneMark_le_indicator`、`windowSet`/`R2` 的定义与 `card_filter_windowSet_eq_R2` |
 | `S8_CharacterInduction.lean` | 5811 | Möbius 乘法性、`λ` 在标记素数处的 `1/2` 因子、平方自由与 `|μ| ≤ 1`、带符号系数绝对值 `≤ 1` |
 | `S10_LocalOrder.lean` | 14318 | CRT 环同构、单位群基数、诱导特征及其阶（`orderOf_inducedChar` 等） |
@@ -27,7 +27,7 @@
 
 ## 与例外集的关系
 
-- `(H-BFI-ℓ)` 的**分裂条件**已在 `bv35_attack/m2/report.md` 里给出精确证明（M2-A2），
+- M2-A2 证明逐模数分解的可行性。实际权的单卷积形式已有反例，稍放大水平后的多卷积分解有纸面证明，详细量词见 [核验](../ours/P0-P1-核验.md)。
   尚未 Lean 化；`S8_CharacterInduction.lean` 的 `lambda_prime_half` 是它的局部构件。
 - `LeaseTailTransfer.lean` 对应 Codex §22 的例外集定理（`N ∉ B` 时 `E₈ = o(U)`）。
 - 条件性路线（(A1)+(A2) ⟹ `E₈ = o(U)`）目前**没有** Lean 形式化。

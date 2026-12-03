@@ -1,5 +1,9 @@
 # goldbach-chen-window
 
+本地核验已修正主定理的奇异级数前提，并把充分大偶数的条件结论扩到 `0<A≤4H`。实际筛权在留出固定幂余裕后已有对数代价的卷积分解。剩余的逐偶数问题是这些权在移动剩余类上的素数分布。预算及 BFI 原文的更正见 [P0–P1 核验](ours/P0-P1-核验.md)。
+
+以下为交接时的记录；涉及函数签名、分裂和预算时，请以本次核验为准。
+
 移动窗陈氏筛（`1+2`）的平台租约 `L-goldbach-cut-89dfc7f72cb5cca004c0d14f` 的攻关材料。
 **本仓库只放「例外集」相关内容** —— 租约已经对除一个例外集之外的所有偶数成立，缺的是对例外集里的偶数给出带符号估计。
 （**「把例外集清空」是更强的说法，推不出**：见 `条件性证明-例外集为空.md` 的推论。）
@@ -24,7 +28,7 @@ ours/report-M36-M51.md     我们的 M36–M51 报告（口径审计、c 扫描�
 ours/report-M10-M35.md     M10–M35 中对例外集有用的选段（逐字抽取 + 现状标注）
 ours/worklog.md            失败式、撤回记录、精确缺口
 ours/scripts/              M36/M39/M40/M41/M42/M45/M49 的 .py 与 _out.txt
-lean/ours/                 我们写的 5 个 Lean 文件（OriginWindowBV35 等，**主定理当前不可用**）
+lean/ours/                 我们写的 5 个 Lean 文件（OriginWindowBV35 等，**旧版主定理的状态，现行版本见核验**）
 lean/codex/                Codex 写的 7 个 Lean 文件（LeaseTailTransfer 等）
 deps/                      check_chen_refined.py 等三个脚本依赖
 goldbach-math-work-20261203.zip   数学工作文件夹打包（bv35_attack + codex_handover，
@@ -66,6 +70,6 @@ goldbach-math-work-20261203.zip   数学工作文件夹打包（bv35_attack + co
 
 - **窗到 `I` 的归约只覆盖 `0 < A ≤ H`**（Codex HTML 第 5 行、`OriginGoldbach.lean` 的 `subwindow`/`window_count`
   都带 `A ≤ H`）。题面允许 `0 < A ≤ N/2`；`A > 4H` 需要以 `H` 为尺度的短区间估计。
-- **`OriginWindowBV35.lean` 主定理当前不可用**：前提 `MertensHyp`（`𝔖(N) ≳ log log N`）为假，
+- **`OriginWindowBV35.lean` 旧版主定理的状态，现行版本见核验**：前提 `MertensHyp`（`𝔖(N) ≳ log log N`）为假，
   `N = 2^k` 时 `𝔖 = 2C₀` 是常数而 `log log N → ∞`。修法：换 `𝔖(N) ≥ κ > 0` 并把 `error_absorbs` 的
   `hgrowth` 改成绝对界，需重编译。
