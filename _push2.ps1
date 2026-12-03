@@ -36,10 +36,9 @@ Write-Output ("CWD = " + (Get-Location).Path)
 
 git init -q
 git add -A
-git -c user.name='Marscarponetomako' -c user.email='2179067523@qq.com' commit -q -m '例外集攻关材料：Codex §20-§22 + 我们的 M36-M51'
+git -c user.name='Marscarponetomako' -c user.email='2179067523@qq.com' commit -q --allow-empty -m '例外集攻关材料：Codex §20-§22 + 我们的 M36-M51'
 git branch -M main
-git remote remove origin 2>$null
-git remote add origin 'https://github.com/Marscarponetomako/goldbach-chen-window.git'
+git remote add origin 'https://github.com/Marscarponetomako/goldbach-chen-window.git' 2>$null
 git -c "http.https://github.com/.extraheader=$auth" push -u origin main 2>&1 | ForEach-Object { Write-Output ("PUSH: " + $_) }
 Write-Output ("PUSH_EXIT=" + $LASTEXITCODE)
 
