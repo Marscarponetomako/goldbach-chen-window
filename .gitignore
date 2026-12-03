@@ -1,3 +1,9 @@
 _extract.py
 __pycache__/
 *.pyc
+_push.ps1
+_push2.ps1
+_verify.ps1
+_finish.ps1
+_extract.py
+_title.txt
