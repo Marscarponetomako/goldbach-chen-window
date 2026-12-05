@@ -1,6 +1,6 @@
 name = "midpoint-window"
-version = "1.1.0"
-defaultTargets = ["MidpointRows"]
+version = "1.2.0"
+defaultTargets = ["MidpointSelberg"]
 
 [[require]]
 name = "mathlib"
@@ -21,3 +21,36 @@ name = "WorkbenchDivisorTuples"
 
 [[lean_lib]]
 name = "MidpointRows"
+
+[[lean_lib]]
+name = "WorkbenchSquareTail"
+
+[[lean_lib]]
+name = "WorkbenchRosser"
+
+[[lean_lib]]
+name = "WorkbenchMertens"
+
+[[lean_lib]]
+name = "WorkbenchSelberg"
+
+[[lean_lib]]
+name = "MidpointSeed"
+
+[[lean_lib]]
+name = "MidpointRosser"
+
+[[lean_lib]]
+name = "MidpointProgressions"
+
+[[lean_lib]]
+name = "MidpointTheta"
+
+[[lean_lib]]
+name = "WorkbenchTotient"
+
+[[lean_lib]]
+name = "MidpointDebit"
+
+[[lean_lib]]
+name = "MidpointSelberg"

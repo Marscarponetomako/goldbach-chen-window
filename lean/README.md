@@ -34,4 +34,4 @@
 
 ## 中点临界窗
 
-预印本的 [Lean 工程](midpoint-window/README.md) 验证实际有限计数的筛不等式、积分系数和平方自由模数的加权误差估计。入口为 `MidpointRows.lean`，逐偶数正下界的两项解析前提分别是 `SeedLower` 和 `DebitUpper`。
+预印本的 [Lean 工程](midpoint-window/README.md) 以 `MidpointSelberg.lean` 为编译入口。`MidpointSeed`、`MidpointRosser` 和 `MidpointTheta` 处理平方因子损失、有限下筛权和指定窗位置的分布误差。`MidpointDebit` 和 `MidpointSelberg` 处理实际扣项、无序三标记、Selberg 余项及局部密度的改变。逐偶数正下界的两项解析前提仍是 `SeedLower` 和 `DebitUpper`。

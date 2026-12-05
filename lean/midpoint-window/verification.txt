@@ -1,8 +1,9 @@
-Zenodo 24854295 | Lean compilation record
+Zenodo 24854295 | Local Lean source compilation record
 Lean v4.36.0, compiler 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9
 Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
-Windows x86_64. Each of the five modules was elaborated by Lean. SHA-256 is over UTF-8 source with LF line endings.
-Workbench source revision 159a159a7976ed2d17e4fcb403dbabdd76eb1162, Git blob ca4b1c74c03f5ab61c7916717b0a30ade6e542db.
+16 modules checked. Rebuilt all modules except the unchanged MidpointGrid with the shared compiler. MidpointGrid reuses its earlier kernel-checked artifact matched to the source SHA-256 recorded in 9b848284.
+Source hashes are SHA-256 over UTF-8 with LF line endings.
+Workbench source revisions 159a159a7976ed2d17e4fcb403dbabdd76eb1162 and a51b8ad60d44c89ea88a2bae2b1c51620d50ebe9 (CRT). Sources and licenses are identified in the module headers.
 
 MidpointGrid.lean | SHA256 0a54bfcc8016f8ddf07fef065e26999335435ede470176d765407a1dfc7d74eb
 'MidpointGrid.net_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -20,7 +21,6 @@ MidpointDoubleSieve.lean | SHA256 5b58808c5caf134044a9237907af82840eb2cb8622c99b
 'MidpointEnclosure.signed_window_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
 
 WorkbenchDivisorTuples.lean | SHA256 2be59f66e7d2f80ef81807ef9206bf38c9807742770ef3c27b330cc857b3ad71
-Compiled. Its two imported divisor-tuple results are used in MidpointRows.marked_distribution_error.
 
 MidpointRows.lean | SHA256 0c30c954c9f76e2c59f751ab6c20594bc0c50164bcac50af37fec8bf04d2518e
 'MidpointRows.finite_row_sieve' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -29,3 +29,58 @@ MidpointRows.lean | SHA256 0c30c954c9f76e2c59f751ab6c20594bc0c50164bcac50af37fec
 'MidpointRows.weighted_error' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MidpointRows.marked_distribution_error' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MidpointRows.signed_window_of_sieve_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+WorkbenchSquareTail.lean | SHA256 6f882e29ca9032e88aac14f453f575b0c5488ab5a1b03ac8a8de2d67b1ec4322
+
+MidpointSeed.lean | SHA256 b08cf2754db3cbc34d8a49723568652655db3f6beb139bdfb771a7dad793193f
+'MidpointSeed.window_square_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MidpointSeed.square_loss_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MidpointSeed.seedLower_of_roughSample' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+WorkbenchRosser.lean | SHA256 7681727ea0eb52b32d470052daf871f9d37d0ca412d5724d9bebedce5b47e38a
+
+MidpointRosser.lean | SHA256 0bd2f796a111139f8d1e653dba2154dd5c0361a54d82586a4a1d9743a6adb3db
+'MidpointSeed.modulus_errors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MidpointSeed.finite_seed_rosser' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MidpointSeed.seedLower_of_rosser' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+WorkbenchMertens.lean | SHA256 fdba884fbe2516147baf220fbadd3780551e6182a4ccaa30129237e1d004e395
+
+MidpointDebit.lean | SHA256 1d84aa6f0606168d66f7e35e627cb73bf53b14d55f231bf0a4d3547aa1a53d3e
+'MidpointDebit.debit_eq_row_costs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MidpointDebit.triple_fibers_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MidpointDebit.triple_cost_of_marked_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MidpointDebit.mark_reciprocal_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MidpointDebit.triple_reciprocal_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+MidpointProgressions.lean | SHA256 264b1ea16c22210d2a8e4a218afd5687774829e4b79f19a54b75a831a8c47747
+'MidpointSeed.slice_eq_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MidpointSeed.compatible_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MidpointSeed.seedError_of_AP' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+WorkbenchTotient.lean | SHA256 d7188232bbf4f57e157ce132f1df354c77c1b63ac53fad967b7e4078a9cdb247
+
+MidpointTheta.lean | SHA256 17013ba1e9458a88f1775253f46961638b3cfad67739f2e12756c2216c367a8a
+'MidpointSeed.thetaMean_of_psiMean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MidpointSeed.prime_power_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MidpointSeed.theta_error_of_psi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MidpointSeed.seedMain_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MidpointSeed.seedLower_of_main_and_theta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MidpointSeed.seed_error_small_of_thetaMean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MidpointSeed.log_variation_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MidpointSeed.seedError_of_theta_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MidpointSeed.prime_error_of_theta' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+WorkbenchSelberg.lean | SHA256 3b59dc83890ed1e0a6a8d847323e963a620cb8aa2ed2033ac95422b07c538d44
+
+MidpointSelberg.lean | SHA256 eaf3aeb6359dfbb3a43eaaceccb9f4618652111c71b6f8275c646d49309f7721
+'MidpointDebit.marked_joint_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MidpointDebit.marked_joint_remainder_le_two_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MidpointDebit.local_count_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MidpointDebit.local_count_marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MidpointDebit.local_count_auxiliary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MidpointDebit.normalizer_eq_subsetDen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MidpointDebit.local_retention' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MidpointDebit.product_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MidpointDebit.selberg_error_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MidpointDebit.sifted_upper_at_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
