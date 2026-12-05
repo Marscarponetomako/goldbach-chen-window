@@ -1,6 +1,6 @@
 name = "midpoint-window"
-version = "1.2.0"
-defaultTargets = ["MidpointSelberg"]
+version = "1.3.0"
+defaultTargets = ["MidpointSeedLower", "MidpointDebitConvolution"]
 
 [[require]]
 name = "mathlib"
@@ -54,3 +54,69 @@ name = "MidpointDebit"
 
 [[lean_lib]]
 name = "MidpointSelberg"
+
+[[lean_lib]]
+name = "MidpointTimofeev"
+
+[[lean_lib]]
+name = "WorkbenchLocalProduct"
+
+[[lean_lib]]
+name = "MidpointLocalDensity"
+
+[[lean_lib]]
+name = "WorkbenchThirdMertens"
+
+[[lean_lib]]
+name = "MidpointEuler"
+
+[[lean_lib]]
+name = "WorkbenchSuzuki01"
+
+[[lean_lib]]
+name = "WorkbenchSuzuki02"
+
+[[lean_lib]]
+name = "WorkbenchSuzuki03"
+
+[[lean_lib]]
+name = "WorkbenchSuzuki04"
+
+[[lean_lib]]
+name = "WorkbenchSuzuki05"
+
+[[lean_lib]]
+name = "WorkbenchSuzuki06"
+
+[[lean_lib]]
+name = "WorkbenchSuzuki07"
+
+[[lean_lib]]
+name = "WorkbenchSuzuki08"
+
+[[lean_lib]]
+name = "WorkbenchSuzuki09"
+
+[[lean_lib]]
+name = "WorkbenchSuzuki10"
+
+[[lean_lib]]
+name = "WorkbenchSuzuki11"
+
+[[lean_lib]]
+name = "WorkbenchSuzuki12"
+
+[[lean_lib]]
+name = "WorkbenchSuzuki13"
+
+[[lean_lib]]
+name = "MidpointSharpRosser"
+
+[[lean_lib]]
+name = "MidpointSeedLower"
+
+[[lean_lib]]
+name = "MidpointDebitRectangle"
+
+[[lean_lib]]
+name = "MidpointDebitConvolution"

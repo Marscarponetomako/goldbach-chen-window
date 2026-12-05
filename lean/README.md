@@ -34,4 +34,4 @@
 
 ## 中点临界窗
 
-预印本的 [Lean 工程](midpoint-window/README.md) 以 `MidpointSelberg.lean` 为编译入口。`MidpointSeed`、`MidpointRosser` 和 `MidpointTheta` 处理平方因子损失、有限下筛权和指定窗位置的分布误差。`MidpointDebit` 和 `MidpointSelberg` 处理实际扣项、无序三标记、Selberg 余项及局部密度的改变。逐偶数正下界的两项解析前提仍是 `SeedLower` 和 `DebitUpper`。
+预印本的 [Lean 工程](midpoint-window/README.md) 以 `MidpointSeedLower` 和 `MidpointDebitConvolution` 为编译入口。`sharp_seed_main` 已证明指定中点窗的精确 Rosser 主项。`seedLower_of_timofeev` 从显式文献输入推出 `SeedLower`。逐偶数带符号下界仍需要 `TimofeevEstimate` 与 `DebitUpper`。

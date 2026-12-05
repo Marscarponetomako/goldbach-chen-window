@@ -1,6 +1,6 @@
 # Lean companion to the signed midpoint-window bound
 
-This package accompanies *A double-sieve bound for a signed count in a short Goldbach window*. The default target `MidpointSelberg` imports the seed, progression, debit and coefficient proofs. [Zenodo record 24854295](https://doi.org/10.5281/zenodo.24854295)
+This package accompanies *A double-sieve bound for a signed count in a short Goldbach window*. Its default targets are `MidpointSeedLower` and `MidpointDebitConvolution`. [Zenodo record 24854295](https://doi.org/10.5281/zenodo.24854295)
 
 ## What the kernel proves
 
@@ -25,22 +25,22 @@ D+\frac{2}{c}\log\frac{c-y}{y}\;\ge\;0.0000515753713,
 
 The seed retains the original prime condition, squarefreeness, allowed residue and the initial roughness cutoff. The debit sums over prime factors of actual complements. Its outer weights are one for the least-factor subtraction and two for the inert marks; in modified rows each unordered triple of distinct auxiliary factors is counted once. The unconditional proof covers repeated inert marks and the complement with no marks.
 
-`MidpointRows.signed_window_of_sieve_bounds` takes two remaining analytic estimates: a lower bound for that seed (`SeedLower`) and an upper bound for that explicit sum (`DebitUpper`). The Lean proof assembles the estimates with a uniform error budget. Deriving both estimates from short-interval prime distribution, the dimension-one linear sieve, and the marked-triple large sieve remains open in this package.
+`MidpointSeed.signed_window_of_timofeev_and_debit` proves the signed bound from `TimofeevEstimate`, `DebitUpper B` and `0 < B`. The former is the published distribution theorem stated as a Lean proposition. The latter is the remaining paper-specific analytic estimate. The repository supplies the deduction of `SeedLower B`.
 
 `MidpointRows.timofeev_range` verifies the window-length and total-modulus inequalities in the short-interval distribution theorem, including the auxiliary factor \(q\) and the constant \(1/8\) in the window length. The distribution theorem itself remains an external mathematical input. [Timofeev's theorem](https://doi.org/10.1070/IM1988v030n02ABEH001013)
 
 `MidpointRows.marked_distribution_error` transfers an unweighted error bound to squarefree marked moduli under an explicit pointwise envelope and harmonic budget. Its proof uses `divisorTupleCount_squarefree` and `divisorTuple_harmonic_le` from the workbench. The selected upstream proofs are preserved in `WorkbenchDivisorTuples.lean`, with a local namespace and narrower imports. [Pinned workbench source](https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/159a159a7976ed2d17e4fcb403dbabdd76eb1162/lean/Conjectures/TwinPrimes/CofactorTwoLinearSieve.lean)
 
-`MidpointEnclosure.signed_window` and `MidpointEnclosure.signed_window_positive` take one analytic input, `MidpointWindow.RowEstimate B`, in addition to \(B>0\). This input is the uniform lower estimate for the actual signed count assembled from the linear-sieve rows and marked triples in §§2–4. Its proof in the paper uses short-interval distribution, the linear sieve and the sifted-set large sieve. Those analytic estimates remain to be formalized. The Lean implication retains every sufficiently large even \(N\), all eligible auxiliary primes and every cutoff between \(9/50\) and \(0.185769\). The count can include complements with at least three prime factors.
+The signed theorem retains every sufficiently large even integer, every eligible auxiliary prime, and every real cutoff between $9/50$ and $0.185769$. Its sample includes complements with three or more prime factors.
 
 ## Initial lower sieve
 
 * `MidpointSeed.square_loss_small` bounds the loss from imposing squarefreeness by any fixed positive multiple of $U$, eventually and uniformly in $q$. For integers $2\le a<N^{49/500}$ the finite bound is $h/(a-1)+\lfloor\sqrt N\rfloor$. It uses the diameter of the actual short interval when counting multiples of squares.
 * `MidpointSeed.finite_seed_rosser` applies the workbench's lower Rosser weight to the actual prime sample. Its main term uses the exact interval logarithmic integral; its error sums absolute progression errors over squarefree moduli below the level. `modulus_errors` proves that distinct supported prime sets have distinct moduli.
 * `MidpointSeed.seedError_of_AP` transfers estimates for reduced classes modulo $qd$ to that sum. It proves explicitly that moduli sharing a factor with $qN$ contribute zero. `prime_error_of_theta` removes logarithmic prime weights using the full window and an explicit endpoint-variation term. `log_variation_small` proves the summed variation is $o(U)$, and `seed_error_small_of_thetaMean` absorbs the whole remainder under the stated fixed-window mean.
-* `seedLower_of_main_and_theta` derives `SeedLower` from the normalized Rosser main-term bound and `ThetaMean B level` at a common admissible level. The required prime-distribution estimate is pointwise in the window position. The workbench's `ShortProgressionsMeanTheta` integrates over starting points. [Workbench theorem](https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/159a159a7976ed2d17e4fcb403dbabdd76eb1162/lean/Conjectures/Goldbach/ShortProgressionsMeanTheta.lean)
+* `thetaMean_at_seedLevel` specializes Timofeev's full modulus sum to this very window, including the auxiliary modulus, prime powers, and the integer level $D=\lfloor N^c/(64(\log N)^{2B+67})\rfloor$. The publication takes a maximum over interval positions before summing over moduli. The Lean deduction takes `TimofeevEstimate` explicitly. [Published formula](https://www.mathnet.ru/eng/im1297)
 
-`seedMain_factor` separates the exact interval prime mass from a finite Rosser density. Each supported modulus coprime to $Nq$ contributes the product of $1/(p-1)$ over its prime divisors. The remaining sharp lower bound concerns this explicit weighted sum. `prime_power_loss` bounds the excess of the von Mangoldt count over the prime-only count by $2\sqrt N\log N$ in each class of the actual window. `thetaMean_of_psiMean` sums that loss using the explicit modulus cutoff.
+`density_lower` proves the sharp first-interval Rosser bound for the actual prime sets after deleting the divisors of $Nq$. `normalized_euler` and `eulerScale_limit` supply the singular-series normalization uniformly in $q$. `sharp_seed_main` gives the coefficient $(2/c)\log((c-x_0)/x_0)$ with arbitrarily small fixed loss, using only the standard Lean axioms. `seedLower_of_timofeev` then gives the seed count under the single explicit published estimate.
 
 ## Marked upper rows
 
@@ -50,7 +50,13 @@ The seed retains the original prime condition, squarefreeness, allowed residue a
 
 * `local_count_regular`, `local_count_marked`, and `local_count_auxiliary` give the local forbidden-residue counts for the forms $m=s+qj$ and $N-dm$. `marked_joint_remainder_le_two_pow` proves that for a squarefree divisor $e$ the count on every translated progression-parameter interval differs from its product density by at most $2^{\omega(e)}$, under the stated local coprimality conditions. This uses the workbench’s finite CRT identities and exact discrepancy for a periodic set. [Workbench CRT proof](https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/a51b8ad60d44c89ea88a2bae2b1c51620d50ebe9/lean/Conjectures/Goldbach/BalancedThreeFactorGap.lean)
 
-The upper bound for each fixed marked progression remains to be established with the paper’s leading constant. It requires applying the two-form construction to each actual marked fiber and proving the reference-denominator asymptotic. The unmodified and single-mark rows also need their sharp linear-sieve estimates, the nonresidue prime sums and the passage to the integrals. The uniform signed-count theorem continues to require `SeedLower` and `DebitUpper`.
+`reference_rectangle` bounds the actual two-label squarefree rectangle by the finite reference denominator. The factor at two and the one-label rule above $Z$ appear explicitly. `tail_kernel_polynomial` and `summable_odd_prime_defects` give the local polynomial and a summable bound for its nonconstant coefficients. `harmonic_rectangle_limit` proves the double harmonic limit for an absolutely summable kernel and independently growing sides.
+
+To complete the triple cost, identify the arithmetic rectangle with the harmonic convolution of the product of these local kernels, evaluate its mass and pass from the reference denominator to each actual marked fiber. The direct and single-mark rows also require sharp sieve bounds, nonresidue prime sums and the passage to the row integrals.
+
+## Sources of the sharp sieve
+
+The `WorkbenchSuzuki01` through `WorkbenchSuzuki12` modules follow the source blocks of `RoughFifthMass.lean`, incorporating subfish-zhou/goldbach-lean at `9d4c3a4010d42aedd9e7231bf94386019cfffccc`, including work by Nous Research. `WorkbenchSuzuki13` carries the amplitude proof from `CentralPrimeAlmostPrimeSeven.lean`. `WorkbenchLocalProduct` reuses the local-product section of `RoughFifthMass.lean`, and `WorkbenchThirdMertens` uses the Mertens proof in `FareySemiprimeFactorRectangle.lean`. These workbench sources are pinned to `064e51fa1ca0f23779381a45da25e4ec4f2944fb`. The split follows complete upstream proof sections so the shared compiler can check them sequentially. [Pinned workbench tree](https://github.com/CGandGameEngineLearner/goldbach-proofs/tree/064e51fa1ca0f23779381a45da25e4ec4f2944fb/lean/Conjectures/Goldbach)
 
 ## Rebuild
 
