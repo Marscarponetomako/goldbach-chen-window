@@ -1,0 +1,31 @@
+Zenodo 24854295 | Lean compilation record
+Lean v4.36.0, compiler 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9
+Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Windows x86_64. Each of the five modules was elaborated by Lean. SHA-256 is over UTF-8 source with LF line endings.
+Workbench source revision 159a159a7976ed2d17e4fcb403dbabdd76eb1162, Git blob ca4b1c74c03f5ab61c7916717b0a30ade6e542db.
+
+MidpointGrid.lean | SHA256 0a54bfcc8016f8ddf07fef065e26999335435ede470176d765407a1dfc7d74eb
+'MidpointGrid.net_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MidpointGrid.logCube_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+MidpointWindow.lean | SHA256 bcc896eb8ff3a5d8403d421216c2f9d71994a863416601475a2ca94a21eb80f8
+'MidpointWindow.triple_mark' depends on axioms: [propext, Quot.sound]
+'MidpointWindow.bq_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MidpointWindow.signed_window_of_estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+MidpointDoubleSieve.lean | SHA256 5b58808c5caf134044a9237907af82840eb2cb8622c99b606430777ee1ad7f6d
+'MidpointEnclosure.gridEnclosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MidpointEnclosure.paper_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MidpointEnclosure.signed_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MidpointEnclosure.signed_window_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+WorkbenchDivisorTuples.lean | SHA256 2be59f66e7d2f80ef81807ef9206bf38c9807742770ef3c27b330cc857b3ad71
+Compiled. Its two imported divisor-tuple results are used in MidpointRows.marked_distribution_error.
+
+MidpointRows.lean | SHA256 0c30c954c9f76e2c59f751ab6c20594bc0c50164bcac50af37fec8bf04d2518e
+'MidpointRows.finite_row_sieve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MidpointRows.rowEstimate_of_sieve_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MidpointRows.timofeev_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MidpointRows.weighted_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MidpointRows.marked_distribution_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MidpointRows.signed_window_of_sieve_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]

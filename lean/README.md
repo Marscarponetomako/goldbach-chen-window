@@ -31,3 +31,7 @@
   尚未 Lean 化；`S8_CharacterInduction.lean` 的 `lambda_prime_half` 是它的局部构件。
 - `LeaseTailTransfer.lean` 对应 Codex §22 的例外集定理（`N ∉ B` 时 `E₈ = o(U)`）。
 - 条件性路线（(A1)+(A2) ⟹ `E₈ = o(U)`）目前**没有** Lean 形式化。
+
+## 中点临界窗
+
+预印本的 [Lean 工程](midpoint-window/README.md) 验证实际有限计数的筛不等式、积分系数和平方自由模数的加权误差估计。入口为 `MidpointRows.lean`，逐偶数正下界的两项解析前提分别是 `SeedLower` 和 `DebitUpper`。
