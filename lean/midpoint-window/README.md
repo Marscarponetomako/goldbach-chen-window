@@ -56,7 +56,7 @@ To complete the triple cost, identify the arithmetic rectangle with the harmonic
 
 ## Debit kernel modules
 
-Six modules added on 2026-12-06 address the first half of that gap: `MidpointDebitKernel`, `MidpointDebitKernelSum`, `MidpointDebitKernelMass`, `MidpointDebitKernelSelberg`, `MidpointDebitKernelEuler` and `MidpointDebitKernelBridge`. Every theorem named below compiles with Lean `v4.36.0` and depends only on `propext`, `Classical.choice` and `Quot.sound`, or on `propext` alone. The hashes and the axiom records are in `verification.txt`. Two of the statements one would expect to hold are false; they are recorded below with their counterexamples.
+Six modules added on 2026-12-06 address the first half of that gap: `MidpointDebitKernel`, `MidpointDebitKernelSum`, `MidpointDebitKernelMass`, `MidpointDebitKernelSelberg`, `MidpointDebitKernelEuler` and `MidpointDebitKernelBridge`. Every theorem named below compiles with Lean `v4.36.0` and depends only on `propext`, `Classical.choice` and `Quot.sound`, or on `propext` alone. The hashes and the axiom records are in `verification.txt`. Two of the statements one would expect to hold do not: the naive rectangle identity is disproved with a minimal counterexample, and the labels of the paper fail the local summability test. Where a global consequence is not formalized, this is said explicitly.
 
 ### The rectangle as a harmonic convolution
 
@@ -66,7 +66,7 @@ Six modules added on 2026-12-06 address the first half of that gap: `MidpointDeb
 \sum_{i<3}\sum_{j<3}\mathrm{localK}(p,a,b,i,j)\,x^iy^j=(1-x/p)(1-y/p)(1+a\,x+b\,y),
 \]
 
-and `localK_mass` evaluates it at $x=y=1$, giving $(1-1/p)^2(1+a+b)$. The kernel is not supported on squarefree pairs: the coefficients at $(2,0)$, $(0,2)$, $(2,1)$ and $(1,2)$ are $-a/p$, $-b/p$, $a/p^2$ and $b/p^2$.
+and `localK_mass` evaluates it at $x=y=1$, giving $(1-1/p)^2(1+a+b)$. The coefficients at $(2,0)$, $(0,2)$, $(2,1)$ and $(1,2)$ are $-a/p$, $-b/p$, $a/p^2$ and $b/p^2$, which are nonzero unless the corresponding label vanishes. The kernel is therefore not supported on squarefree pairs.
 
 `MidpointDebitKernelSum.labelA_eq_kernel_sum` proves that for squarefree coprime $s$ and $t$ the labelled rectangle weight is the two-dimensional divisor sum of the kernel,
 
@@ -80,12 +80,12 @@ and `labelA_sum_eq_kernel_sum` sums this over squarefree coprime $s\le X$ and $t
 \sum_{a\le X}\sum_{b\le Y}K(a,b)\,H_{\lfloor X/a\rfloor}\,H_{\lfloor Y/b\rfloor}.
 \]
 
-### The labels of the paper do not give a summable kernel
+### The labels of the paper fail the local summability test
 
-With `firstLabel` and `secondLabel` of `MidpointDebitRectangle`, the kernel has neither a convergent absolute Euler product nor a positive total mass.
+With `firstLabel` and `secondLabel` of `MidpointDebitRectangle`, the local factors of the kernel fail the test that makes an Euler product converge. The modules prove the local statements below; the passage from them to the divergence of the absolute product and to a vanishing total mass is not formalized here.
 
-* `MidpointDebitKernelMass.localMass_kernel_aboveZ` proves that above $Z$ the local mass is exactly $1-1/p$, and `localMass_kernel_aboveZ_lt` proves that this is strictly smaller than the cutoff-free value $1-1/p^2$. The Euler product for the total mass therefore contains $\prod_{p>Z}(1-1/p)$, which vanishes.
-* `localAbs_aboveZ_eq` proves that above $Z$ the absolute local mass is exactly $1+1/p+2/(p(p-1))+2/(p^2(p-1))$, and `localAbs_kernel_aboveZ` proves the weaker bound $1/p\le\mathrm{localAbs}$. The absolute local masses are therefore not $1+O(1/p^2)$ there, so the absolute Euler product diverges.
+* `MidpointDebitKernelMass.localMass_kernel_aboveZ` proves that above $Z$ the local mass is exactly $1-1/p$, and `localMass_kernel_aboveZ_lt` proves that this is strictly smaller than the cutoff-free value $1-1/p^2$. The Euler product for the total mass therefore has the tail factors $\prod_{p>Z}(1-1/p)$; that this product vanishes follows from the classical divergence of $\sum 1/p$ and is not formalized in these modules.
+* `localAbs_aboveZ_eq` proves that above $Z$ the absolute local mass is exactly $1+1/p+2/(p(p-1))+2/(p^2(p-1))$, and `localAbs_kernel_aboveZ` proves the weaker bound $1/p\le\mathrm{localAbs}$. The absolute local masses are therefore not $1+O(1/p^2)$ there, so the absolute Euler product cannot converge; the divergence itself is again not formalized in these modules.
 * `localMass_sel_div_free` isolates the mechanism: the $P_0$-cutoff in `labelWeight` replaces the local mass above $P_0$ by $1-1/p^2$, and the Selberg local mass differs from the cutoff-free one by the factor $p(p-1)/((p-2)(p+1))=1+O(1/p^2)$.
 
 The labels that do work are the Selberg labels, which carry no cutoff at all:
@@ -123,9 +123,9 @@ Three correct statements replace it.
   with `euler_factor_correction` as the local statement. This form has no truncation in $s$ and $t$.
 * `harmonic_convolution_eq_coprimeSqfree_add_defect` proves the exact bridge: the harmonic convolution equals the coprime squarefree rectangle sum plus the kernel divisor sums over the remaining pairs. `selberg_local_correction_eq_localMass` proves that for the Selberg labels the correction factor at an odd prime is $(p-1)^2/(p(p-2))$, which is exactly `localMass p (hSel1 p) (hSel2 p)`.
 
-`reference_rectangle` and `labelled_rectangle_le` remain valid as stated, since they are stated for the coprime Euler factor `eulerCoprime`. The unconditional weaker statements are `coprimeSqfreeSum_le_fullPairSum`, `coprimeSqfreeSum_le_fullPairSum_of_primes` and `labelledPairs_sum_le_eulerCoprime`. Any downstream use of `harmonic_rectangle_limit` that reads its limit as the rectangle sum of the paper must first subtract the defect or divide by the correction factor.
+`reference_rectangle` and `labelled_rectangle_le` remain valid as stated, because `labelledPairs` already restricts to disjoint, hence coprime, prime sets; the counterexample above concerns the full pair sum, not the coprime squarefree one. The unconditional weaker statements are `coprimeSqfreeSum_le_fullPairSum`, `coprimeSqfreeSum_le_fullPairSum_of_primes` and `labelledPairs_sum_le_eulerCoprime`. Any downstream use of `harmonic_rectangle_limit` that reads its limit as the rectangle sum of the paper must first subtract the defect or divide by the correction factor.
 
-Two details matter when the labels are changed. Since `hSel1 0 = -1/2`, nonnegativity of the Selberg labels holds only at primes; `hSel1_nonneg_prime` and `hSel2_nonneg_prime` are the usable statements. The full pair sum must be taken over `posRange`, that is $1\le s$, and not over `Finset.range (X + 1)`, because `labelProd h 0 = 1` while `Squarefree 0` is false, and the naive identity already fails at $X=Y=1$ with the latter range.
+Two details matter when the labels are changed. Since `hSel1 0 = -1/2`, nonnegativity of the Selberg labels holds only at primes; `hSel1_nonneg_prime` and `hSel2_nonneg_prime` are the usable statements. The full pair sum must be taken over `posRange`, that is $1\le s$, and not over `Finset.range (X + 1)`: `labelProd h 0 = 1`, since `0` has no prime factors, while `squarefree_zero_false` proves `¬ Squarefree 0`, so a zero coordinate contributes to the full sum but not to the coprime squarefree sum.
 
 ### What these modules do not prove
 
