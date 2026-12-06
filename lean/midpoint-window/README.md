@@ -68,7 +68,7 @@ $$
 (1+\varepsilon)\frac{b_q U}{d\,a(\rho-a)}.
 $$
 
-`marked_row_cubic_upper` sums this inequality with the exact unordered-triple factor $1/6$. The direct upper rows, the modified base counts, the single-mark credit, the outer nonresidue prime sums and their passage to integrals still have to be combined to prove `DebitUpper`.
+`marked_row_cubic_upper` sums this inequality with the exact unordered-triple factor $1/6$. The remaining direct upper rows, the modified base counts and the single-mark credit still have to be combined to prove `DebitUpper`; the outer nonresidue prime sums are now handled in `MidpointOuterPrimes`.
 
 ## Audit of the rectangle argument in §4
 
@@ -78,7 +78,13 @@ The first label `firstLabel P₀ Z p` vanishes above $Z$. The original manuscrip
 
 The proof of the actual reference denominator uses the finite-prime argument in the preceding section. `reference_denominator_sharp` proves the lower bound with coefficient $1/\mathfrak S(2)-\varepsilon$ and the real logarithm $\log(R/Z)$, with uniform integer endpoint thresholds. Independently, the cutoff-free Selberg labels have an absolutely summable kernel. `selberg_kern_mass_singular` identifies its mass with $1/\mathfrak S(2)$ and `selberg_normalized_convolution_limit` supplies its two-variable limit. The larger cutoff-free weights on the second coordinate at primes above $Z$ are not used as a lower bound for the actual denominator.
 
-The formalization of the final debit goes through `debit_le_base_add_cubic` and `debitUpper_of_remaining_rows`. Their two remaining analytic estimates are `RemainingDebitRows.base_credit` for the difference of the base rows and single-mark credit, and `RemainingDebitRows.outer_cubic` for the weighted sum of the explicit cubic envelope over the outer primes. The latter still includes the passage to the integral with the nonresidue restriction.
+The formalization of the final debit goes through `debit_le_base_add_cubic` and `debitUpper_of_remaining_rows`, which reduce `DebitUpper B` to the two fields of `RemainingDebitRows B`.
+
+`MidpointOuterPrimes` discharges the `outer_cubic` field. `markExponent_eq_aMark` and `rho_eq_rhoMark` identify the discrete exponents with the integrand of `cubicCoefficient`, and `cubicCoefficient_eq` rewrites that integral as $(\log(z/u))^3$ times $\int_{x_0}^{c/2}g(x)\,dx/x$, where $g(x)=1/(a(x)(\rho(x)-a(x)))$. The theorem `outer_cubic_of_weight` then bounds the weighted cubic envelope from the external input `OuterPrimeWeight`, a Mertens-type estimate in arithmetic progressions for the quadratic character modulo $q$, uniform for $q\le(\log N)^B$. It is a Siegel–Walfisz consequence and is not proved in this project. The constant is tight: at $N=10^{40}$ the weighted sum is $52.736702$ against the integral $52.829365$, a ratio of $0.998246$, and without the nonresidue restriction the ratio is $1.052466$, so the density $1/2$ above $N^k$ is essential and no coarser prime-density bound is available.
+
+`MidpointDebitUpper` records the remaining `base_credit` field as the explicit hypothesis `BaseRowCredit`, and `debitUpper_of_external` proves `DebitUpper B` from `OuterPrimeWeight B` and `BaseRowCredit B`. `BaseRowCredit` is the paper's own analysis of the direct and single-mark rows and is not proved here. It needs an upper Selberg main term for `rowBase` and `plainBase`, a lower bound for the single-mark credit, and the comparison of the outer prime sum with `direct x₀`, `direct yStar` and $\int_{x_0}^{c/2}G/((c-x)x)\,dx$.
+
+`TimofeevEstimate` remains the other external input of the signed theorem: `signed_window_of_timofeev_and_debit` takes it, together with `DebitUpper B`, as a hypothesis.
 
 ## Sources of the sharp sieve
 

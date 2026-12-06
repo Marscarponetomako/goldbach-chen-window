@@ -1,6 +1,6 @@
 name = "midpoint_window"
 version = "1.5.0"
-defaultTargets = ["MidpointSeedLower", "MidpointDebitAssembly", "MidpointDebitKernelSelberg", "MidpointReferenceDenominator"]
+defaultTargets = ["MidpointSeedLower", "MidpointDebitAssembly", "MidpointDebitKernelSelberg", "MidpointReferenceDenominator", "MidpointDebitUpper"]
 
 [[require]]
 name = "mathlib"
@@ -174,3 +174,9 @@ name = "MidpointReferenceDenominator"
 
 [[lean_lib]]
 name = "MidpointDebitAssembly"
+
+[[lean_lib]]
+name = "MidpointOuterPrimes"
+
+[[lean_lib]]
+name = "MidpointDebitUpper"

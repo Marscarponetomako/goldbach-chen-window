@@ -396,3 +396,21 @@ MidpointReferenceDenominator.lean | SHA256 48fcb3cef42ac2d2286bea2945b52e63c6171
 'MidpointDebit.selberg_normalized_convolution_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MidpointDebit.pairWeight_eq_kern_divisors' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MidpointDebit.paper_kernel_not_absolutely_summable' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+--- 2026-12-06: external analytic inputs for DebitUpper ---
+2 modules added on top of the 56 modules above; the records above are unchanged.
+MidpointOuterPrimes discharges the outer_cubic field of RemainingDebitRows from the external
+input OuterPrimeWeight, a Mertens-type estimate in arithmetic progressions for the quadratic
+character modulo q, uniform for q <= (log N)^B; it is a Siegel-Walfisz consequence.
+MidpointDebitUpper records the remaining base_credit field as the explicit hypothesis
+BaseRowCredit. Neither external input is proved in this project.
+Source hashes are SHA-256 over UTF-8 with LF line endings.
+
+MidpointOuterPrimes.lean | SHA256 e708ea9327cf32c8eb7c725b90a380ab18e950c797361009baf9231148e05e33
+'MidpointDebit.markExponent_eq_aMark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MidpointDebit.rho_eq_rhoMark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MidpointDebit.cubicCoefficient_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MidpointDebit.outer_cubic_of_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+MidpointDebitUpper.lean | SHA256 ea9e7f281abe73c572c9c713de74f0dce37069cbd1cd4177b5df689a65de7087
+'MidpointDebit.debitUpper_of_external' depends on axioms: [propext, Classical.choice, Quot.sound]
