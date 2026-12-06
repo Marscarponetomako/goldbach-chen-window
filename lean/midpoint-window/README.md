@@ -84,6 +84,14 @@ The formalization of the final debit goes through `debit_le_base_add_cubic` and 
 
 `MidpointDebitUpper` records the remaining `base_credit` field as the explicit hypothesis `BaseRowCredit`, and `debitUpper_of_external` proves `DebitUpper B` from `OuterPrimeWeight B` and `BaseRowCredit B`. `BaseRowCredit` is the paper's own analysis of the direct and single-mark rows and is not proved here. It needs an upper Selberg main term for `rowBase` and `plainBase`, a lower bound for the single-mark credit, and the comparison of the outer prime sum with `direct x₀`, `direct yStar` and $\int_{x_0}^{c/2}G/((c-x)x)\,dx$.
 
+`MidpointBaseRows` supplies the first of those ingredients in a uniform form. `baseSet N q r cut` collects the pool elements whose outer mark is `r` and whose cofactor is rough past an arbitrary cutoff `cut`; `rowBase_eq_baseSet` and `plainBase_eq_baseSet` identify `rowBase` and `plainBase` as the cases `cut = aCut N r` and `cut = rowCut N r`. `baseSet_upper` is the unconditional finite Selberg bound for such a row, for any `cut` and any `R` with `1 ≤ R ≤ N/2`:
+
+$$
+|\mathrm{baseSet}(N,q,r,\mathrm{cut})|\;\le\;\sum_{s\in\mathrm{fiberClasses}(N,r,q)}\left(\frac{H/(rq)+1}{\mathrm{fiberDen}(N,r,s,q,R,\mathrm{cut})}+R^{2}(1+\log R)^{4}\right).
+$$
+
+The remaining work for `BaseRowCredit` is the evaluation of this main term against `direct x₀`, together with a sharp lower bound for the single-mark credit. The credit cannot be reached from above: bounding it by the `|T|=1` fiber estimate gives $\log(z/u)\int_{x_0}^{c/2}g(x)\,dx/x=7.94$ against the $0.030003$ that the target constant actually allows, a factor of $265$. The target constant is $2(\mathrm{debitCoefficient}-\mathrm{cubicCoefficient})=11.018290$, while $2\,\mathrm{direct}\,x_0=11.048293$; the difference $0.030003$ is exactly $2(\mathrm{direct}\,yStar+\int_{x_0}^{c/2}G/((c-x)x)\,dx)$.
+
 `TimofeevEstimate` remains the other external input of the signed theorem: `signed_window_of_timofeev_and_debit` takes it, together with `DebitUpper B`, as a hypothesis.
 
 ## Sources of the sharp sieve
