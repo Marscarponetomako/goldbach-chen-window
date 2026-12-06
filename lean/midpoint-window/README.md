@@ -54,17 +54,98 @@ The signed theorem retains every sufficiently large even integer, every eligible
 
 To complete the triple cost, identify the arithmetic rectangle with the harmonic convolution of the product of these local kernels, evaluate its mass and pass from the reference denominator to each actual marked fiber. The direct and single-mark rows also require sharp sieve bounds, nonresidue prime sums and the passage to the row integrals.
 
+## Debit kernel modules
+
+Six modules added on 2026-12-06 address the first half of that gap: `MidpointDebitKernel`, `MidpointDebitKernelSum`, `MidpointDebitKernelMass`, `MidpointDebitKernelSelberg`, `MidpointDebitKernelEuler` and `MidpointDebitKernelBridge`. Every theorem named below compiles with Lean `v4.36.0` and depends only on `propext`, `Classical.choice` and `Quot.sound`, or on `propext` alone. The hashes and the axiom records are in `verification.txt`. Two of the statements one would expect to hold are false; they are recorded below with their counterexamples.
+
+### The rectangle as a harmonic convolution
+
+`MidpointDebitKernel.localK_sum` proves the local coefficient identity
+
+\[
+\sum_{i<3}\sum_{j<3}\mathrm{localK}(p,a,b,i,j)\,x^iy^j=(1-x/p)(1-y/p)(1+a\,x+b\,y),
+\]
+
+and `localK_mass` evaluates it at $x=y=1$, giving $(1-1/p)^2(1+a+b)$. The kernel is not supported on squarefree pairs: the coefficients at $(2,0)$, $(0,2)$, $(2,1)$ and $(1,2)$ are $-a/p$, $-b/p$, $a/p^2$ and $b/p^2$.
+
+`MidpointDebitKernelSum.labelA_eq_kernel_sum` proves that for squarefree coprime $s$ and $t$ the labelled rectangle weight is the two-dimensional divisor sum of the kernel,
+
+\[
+A(s,t)=\sum_{a\mid s}\sum_{b\mid t}\frac{K(a,b)}{(s/a)(t/b)},
+\]
+
+and `labelA_sum_eq_kernel_sum` sums this over squarefree coprime $s\le X$ and $t\le Y$. `kernel_harmonic_rectangle` proves that the same double divisor sum taken over all pairs $s\le X$, $t\le Y$ equals
+
+\[
+\sum_{a\le X}\sum_{b\le Y}K(a,b)\,H_{\lfloor X/a\rfloor}\,H_{\lfloor Y/b\rfloor}.
+\]
+
+### The labels of the paper do not give a summable kernel
+
+With `firstLabel` and `secondLabel` of `MidpointDebitRectangle`, the kernel has neither a convergent absolute Euler product nor a positive total mass.
+
+* `MidpointDebitKernelMass.localMass_kernel_aboveZ` proves that above $Z$ the local mass is exactly $1-1/p$, and `localMass_kernel_aboveZ_lt` proves that this is strictly smaller than the cutoff-free value $1-1/p^2$. The Euler product for the total mass therefore contains $\prod_{p>Z}(1-1/p)$, which vanishes.
+* `localAbs_aboveZ_eq` proves that above $Z$ the absolute local mass is exactly $1+1/p+2/(p(p-1))+2/(p^2(p-1))$, and `localAbs_kernel_aboveZ` proves the weaker bound $1/p\le\mathrm{localAbs}$. The absolute local masses are therefore not $1+O(1/p^2)$ there, so the absolute Euler product diverges.
+* `localMass_sel_div_free` isolates the mechanism: the $P_0$-cutoff in `labelWeight` replaces the local mass above $P_0$ by $1-1/p^2$, and the Selberg local mass differs from the cutoff-free one by the factor $p(p-1)/((p-2)(p+1))=1+O(1/p^2)$.
+
+The labels that do work are the Selberg labels, which carry no cutoff at all:
+
+```lean
+def hSel1 (p : ℕ) : ℝ := if p = 2 then 0 else 1 / ((p : ℝ) - 2)
+def hSel2 (p : ℕ) : ℝ := if p = 2 then 1 else 1 / ((p : ℝ) - 2)
+```
+
+`localMass_sel_twin` proves that at an odd prime the local mass is exactly $1/(1-1/(p-1)^2)$, and `localMass_sel_two` proves that it is $1/2$ at $p=2$. `singularSeries_two` proves $\mathfrak S(2)=2\cdot\mathrm{twinProduct}$ and `one_div_singularSeries_two` rewrites $1/(2\cdot\mathrm{twinProduct})$ as $1/\mathfrak S(2)$. `localAbs_sel_eq_collected` and `localAbs_sel_le` prove that at an odd prime the absolute local mass is
+
+\[
+1+\frac{7p+4}{p^2(p-2)}\le 1+\frac{25}{p^2},
+\]
+
+with equality at $p=3$.
+
+### The Euler product for the Selberg kernel
+
+`MidpointDebitKernelEuler.kern_summable` proves that a summable local absolute defect implies absolute summability of the global kernel on $\mathbb N^+\times\mathbb N^+$, and `selberg_kern_summable` discharges that hypothesis for the Selberg labels. `kern_tsum_eq_tprod` proves that the total mass is the infinite product of the local masses, and `selberg_kern_mass` applies it to the Selberg labels, with `selberg_mass_multipliable` supplying the multiplicability of the local masses. `selberg_localMass_eq` identifies each factor as $(1-1/p)^2(1+\mathrm{hSel1}\,p+\mathrm{hSel2}\,p)$. `selberg_kern_mass_finite` gives the finite form $\prod_{p\in T}1/(1-1/(p-1)^2)$ over a finite set of odd primes.
+
+`MidpointDebitKernelSelberg` repeats the rectangle identity for these labels in `labelSelA_eq_kernelSelK_sum`, `labelSelA_sum_eq_kernelSelK_sum` and `kernelSelK_harmonic_rectangle`. The statements `h1_eq_hSel1`, `h2_eq_hSel2`, `kernelSelK_eq_kernelK` and `labelSelA_eq_labelA` prove that the two kernels agree wherever $2<p\le Z$ and $p\le P_0$.
+
+### The naive rectangle identity is false
+
+The identity that the full double sum over $1\le s\le X$ and $1\le t\le Y$ equals the harmonic convolution is not true. `MidpointDebitKernelBridge.naive_equality_fails` proves the minimal counterexample: with $X=Y=2$ and constant labels the full pair sum is $4$ and the coprime squarefree sum is $3$. The difference is the pair $(2,2)$, which is squarefree but not coprime. The theorems `naive_equality_at_one_one`, `naive_equality_at_one_two` and `naive_equality_at_two_one` prove that the identity does hold at the three smaller rectangles, so the counterexample is minimal.
+
+Three correct statements replace it.
+
+* `fullPairSum_eq_coprimeSqfreeSum_add_defect` proves the additive form at the truncated level: the full pair sum is the coprime squarefree sum plus `defectSum`.
+* `eulerAll_eq_eulerCoprime_mul_correction` proves the multiplicative form at the Euler level over a finite set of primes,
+  \[
+  \prod_p(1+h_1)(1+h_2)=\prod_p(1+h_1+h_2)\prod_p\Bigl(1+\frac{h_1h_2}{1+h_1+h_2}\Bigr),
+  \]
+  with `euler_factor_correction` as the local statement. This form has no truncation in $s$ and $t$.
+* `harmonic_convolution_eq_coprimeSqfree_add_defect` proves the exact bridge: the harmonic convolution equals the coprime squarefree rectangle sum plus the kernel divisor sums over the remaining pairs. `selberg_local_correction_eq_localMass` proves that for the Selberg labels the correction factor at an odd prime is $(p-1)^2/(p(p-2))$, which is exactly `localMass p (hSel1 p) (hSel2 p)`.
+
+`reference_rectangle` and `labelled_rectangle_le` remain valid as stated, since they are stated for the coprime Euler factor `eulerCoprime`. The unconditional weaker statements are `coprimeSqfreeSum_le_fullPairSum`, `coprimeSqfreeSum_le_fullPairSum_of_primes` and `labelledPairs_sum_le_eulerCoprime`. Any downstream use of `harmonic_rectangle_limit` that reads its limit as the rectangle sum of the paper must first subtract the defect or divide by the correction factor.
+
+Two details matter when the labels are changed. Since `hSel1 0 = -1/2`, nonnegativity of the Selberg labels holds only at primes; `hSel1_nonneg_prime` and `hSel2_nonneg_prime` are the usable statements. The full pair sum must be taken over `posRange`, that is $1\le s$, and not over `Finset.range (X + 1)`, because `labelProd h 0 = 1` while `Squarefree 0` is false, and the naive identity already fails at $X=Y=1$ with the latter range.
+
+### What these modules do not prove
+
+* The identification of the infinite product with $1/\mathfrak S(2)$. `selberg_kern_mass` gives the total mass as the infinite product of the local masses and `selberg_kern_mass_finite` gives the finite twin-product form, but the passage from the product over all primes to $1/\mathfrak S(2)$ is not formalized.
+* The lower bound for the reference denominator, $G_{\mathrm{ref}}(R)\ge(1/\mathfrak S(2)-\varepsilon)\log Z\log(R/Z)$. The project has the upper-bound direction in `reference_rectangle` and `local_retention`; the lower bound needs a Mertens-type estimate, a count of $Z$-rough numbers, the limiting value of the twin product and an optimization of the Selberg weights.
+* The label-independent form of the Selberg bridge. The statement that `pairWeight` on coprime squarefree pairs is the kernel divisor sum is proved for `kernelK P₀ Z` through `labelA_eq_kernel_sum`, and its Selberg instance is obtained only where the two kernels agree.
+* The composition with `harmonic_rectangle_limit`. `selberg_kern_summable` supplies the required absolute summability, but the composition itself is not written.
+* The three steps that return to `DebitUpper B`. They pass through `debit_eq_row_costs`, `rowCost` and `triple_cost_of_marked_count`, and the remaining input is the `marked` lemma of the paper, which uses `sifted_upper_at_radius`, `normalizer_eq_subsetDen`, `local_retention` and `marked_joint_remainder_le_two_pow`.
+
 ## Sources of the sharp sieve
 
 The `WorkbenchSuzuki01` through `WorkbenchSuzuki12` modules follow the source blocks of `RoughFifthMass.lean`, incorporating subfish-zhou/goldbach-lean at `9d4c3a4010d42aedd9e7231bf94386019cfffccc`, including work by Nous Research. `WorkbenchSuzuki13` carries the amplitude proof from `CentralPrimeAlmostPrimeSeven.lean`. `WorkbenchLocalProduct` reuses the local-product section of `RoughFifthMass.lean`, and `WorkbenchThirdMertens` uses the Mertens proof in `FareySemiprimeFactorRectangle.lean`. These workbench sources are pinned to `064e51fa1ca0f23779381a45da25e4ec4f2944fb`. The split follows complete upstream proof sections so the shared compiler can check them sequentially. [Pinned workbench tree](https://github.com/CGandGameEngineLearner/goldbach-proofs/tree/064e51fa1ca0f23779381a45da25e4ec4f2944fb/lean/Conjectures/Goldbach)
 
 ## Rebuild
 
-Use Lean `v4.36.0` (compiler `611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9`). The manifest pins mathlib to `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`. From the unpacked directory run
+Use Lean `v4.36.0` (compiler `611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9`). The manifest pins mathlib to `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`. The package name in `lakefile.toml` and `lake-manifest.json` is `midpoint_window`, since Lake `v4.36.0` rejects the hyphenated form. From the unpacked directory run
 
 ```sh
 lake exe cache get
 lake build
 ```
 
-The modules print the axioms of the coefficient and counting theorems during compilation. The computational proofs use Lean's kernel. Original companion code is MIT licensed. The `Workbench*.lean` excerpts use the Apache-2.0 license in `LICENSE-workbench.txt`; their file headers record the source revisions and credits.
+The default targets are `MidpointSeedLower`, `MidpointDebitConvolution` and the six debit kernel modules. The modules print the axioms of the coefficient and counting theorems during compilation. The computational proofs use Lean's kernel. Original companion code is MIT licensed. The `Workbench*.lean` excerpts use the Apache-2.0 license in `LICENSE-workbench.txt`; their file headers record the source revisions and credits.
