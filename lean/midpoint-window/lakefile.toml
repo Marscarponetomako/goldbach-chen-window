@@ -1,6 +1,6 @@
 name = "midpoint-window"
-version = "1.3.0"
-defaultTargets = ["MidpointSeedLower", "MidpointDebitConvolution"]
+version = "1.4.0"
+defaultTargets = ["MidpointSeedLower", "MidpointDebitConvolution", "MidpointMarkedSharp"]
 
 [[require]]
 name = "mathlib"
@@ -120,3 +120,33 @@ name = "MidpointDebitRectangle"
 
 [[lean_lib]]
 name = "MidpointDebitConvolution"
+
+[[lean_lib]]
+name = "MidpointResidueSieve"
+
+[[lean_lib]]
+name = "MidpointMarkedFiber"
+
+[[lean_lib]]
+name = "MidpointMarkedLocal"
+
+[[lean_lib]]
+name = "MidpointMarkedDenominator"
+
+[[lean_lib]]
+name = "MidpointMarkedFactors"
+
+[[lean_lib]]
+name = "MidpointRectangleTail"
+
+[[lean_lib]]
+name = "MidpointRectangleDensity"
+
+[[lean_lib]]
+name = "MidpointRectangleEuler"
+
+[[lean_lib]]
+name = "MidpointRectangleLift"
+
+[[lean_lib]]
+name = "MidpointMarkedSharp"

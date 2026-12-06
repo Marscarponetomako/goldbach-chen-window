@@ -1,7 +1,7 @@
 Zenodo 24854295 | Local Lean source compilation record
 Lean v4.36.0, compiler 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9
 Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
-38 modules checked in dependency order with the shared compiler, reusing matching checked artifacts. MidpointGrid is matched to the source SHA-256 recorded in 9b848284.
+48 modules checked in dependency order with the shared compiler, reusing matching checked artifacts. MidpointGrid is matched to the source SHA-256 recorded in 9b848284.
 Source hashes are SHA-256 over UTF-8 with LF line endings.
 Workbench source revisions 159a159a7976ed2d17e4fcb403dbabdd76eb1162, a51b8ad60d44c89ea88a2bae2b1c51620d50ebe9 (CRT), and 064e51fa1ca0f23779381a45da25e4ec4f2944fb (normalized sieve and Euler products). See README and module headers.
 
@@ -150,3 +150,48 @@ MidpointDebitConvolution.lean | SHA256 c633806f56b555f184ebe09d21e875d8a3ea5785d
 'MidpointDebit.harmonic_rectangle_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MidpointDebit.tail_kernel_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MidpointDebit.summable_odd_prime_defects' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+MidpointRectangleTail.lean | SHA256 2f109acb585666cc07b9d247b32211a344e1958414be792fb3aa16048d632178
+'MidpointDebit.multiples_mass_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MidpointDebit.rectangle_tail_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+MidpointRectangleDensity.lean | SHA256 06962d3b466c49269eef473d4d3aa1fa033049ce60621c41c5a62afe9e8e346b
+'MidpointDebit.clean_coprime_squarefree_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MidpointDebit.cleanBox_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MidpointDebit.cleanBox_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+MidpointRectangleEuler.lean | SHA256 d31155420a04767df8735e3c234ab8999134dac842362514ccd9e29d7a034973
+'MidpointDebit.smallLabelSum_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MidpointDebit.smallCoefficient_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MidpointDebit.smallCoefficient_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+MidpointRectangleLift.lean | SHA256 1fc97a34af22eb78377ce9c15cf06ac3c752806928bd7d6512385a9b786ba686
+'MidpointDebit.reference_finite_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MidpointDebit.reference_rectangle_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MidpointDebit.lift_small_labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+MidpointResidueSieve.lean | SHA256 f070b852c27ccc1088130899f4063e49d9fdffce1a8de5049f26ec3fd2e2a8c0
+'MidpointDebit.residue_sifted_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+MidpointMarkedFiber.lean | SHA256 f5236c375f753efecd61c379bd3ee8831ad4fdfee6ddeb6e8ccb4ae07494249d
+'MidpointDebit.marked_fiber_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+MidpointMarkedLocal.lean | SHA256 357d954ba6c6161a8f62f62e608696008037a5c27d11e4e24024d8a385181dc6
+'MidpointDebit.marked_fiber_at_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MidpointDebit.marked_divisor_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MidpointDebit.fiberDen_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MidpointDebit.marked_upper_common_den' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+MidpointMarkedDenominator.lean | SHA256 6385141e7613587b3b7eaef5f54ef43d5b5307b0b34fbf4afe2c1979dc833570
+'MidpointDebit.simultaneous_retention' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MidpointDebit.markedDen_ge_rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+MidpointMarkedFactors.lean | SHA256 8cbb3377c700e42c25ec18c49baa2fb588cde8f8b5a88838d21b8dfbfc666cd3
+'MidpointDebit.marked_fiber_from_rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MidpointDebit.four_mark_retention' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MidpointDebit.marked_product_retention' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MidpointDebit.singular_mul_retention' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+MidpointMarkedSharp.lean | SHA256 d74edecbf1033be1bff954958797a3c33965056128e6e6db49d84be6af451b19
+'MidpointDebit.marked_row_cubic_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MidpointDebit.marked_fiber_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]

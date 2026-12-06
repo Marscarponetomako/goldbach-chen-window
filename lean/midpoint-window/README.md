@@ -1,6 +1,6 @@
 # Lean companion to the signed midpoint-window bound
 
-This package accompanies *A double-sieve bound for a signed count in a short Goldbach window*. Its default targets are `MidpointSeedLower` and `MidpointDebitConvolution`. [Zenodo record 24854295](https://doi.org/10.5281/zenodo.24854295)
+This package accompanies *A double-sieve bound for a signed count in a short Goldbach window*. Its default targets are `MidpointSeedLower`, `MidpointDebitConvolution` and `MidpointMarkedSharp`. [Zenodo record 24854295](https://doi.org/10.5281/zenodo.24854295)
 
 ## What the kernel proves
 
@@ -52,7 +52,23 @@ The signed theorem retains every sufficiently large even integer, every eligible
 
 `reference_rectangle` bounds the actual two-label squarefree rectangle by the finite reference denominator. The factor at two and the one-label rule above $Z$ appear explicitly. `tail_kernel_polynomial` and `summable_odd_prime_defects` give the local polynomial and a summable bound for its nonconstant coefficients. `harmonic_rectangle_limit` proves the double harmonic limit for an absolutely summable kernel and independently growing sides.
 
-To complete the triple cost, identify the arithmetic rectangle with the harmonic convolution of the product of these local kernels, evaluate its mass and pass from the reference denominator to each actual marked fiber. The direct and single-mark rows also require sharp sieve bounds, nonresidue prime sums and the passage to the row integrals.
+The theorem `marked_fiber_from_rectangle` transfers a positive lower bound $M$ for the reference rectangle to the actual count for fixed marked product $d$. Write $h=H/8$ and $J(n)=\prod_{p\mid n,\,p>2}(p-2)/(p-1)$. The kernel proves the upper bound
+
+$$
+\frac{b_q h}{d J(N)J(d)M} + \frac{|C_q| h}{d q}\frac{2}{(\log N)^3}.
+$$
+
+The discretized cutoff satisfies $Z+1\le N^a$, and the sides obey $ZY\le R$. The theorem retains the original midpoint window, even integer, allowed auxiliary prime and marking range. The proof applies the workbench Selberg sieve and its finite interval discrepancy to the actual progression, computes its forbidden classes, and compares its truncated denominator with the labelled rectangle. It also proves $\mathfrak S(N)J(N)=2C_2$ exactly. With $W=N^{cu/2}$, `four_mark_retention` gives $J(d)\ge (1-1/(W-1))^4$ uniformly for the four marked primes.
+
+For the reference rectangle, `cleanBox_density` computes the harmonic density after excluding a fixed set of primes. `clean_coprime_squarefree_lower` bounds the total relative loss from squares on either side and from common primes above $K$ by $3/K$. `lift_small_labels` inserts the surviving pairs without duplication. The finite Euler product and its limit give `reference_rectangle_sharp`. For any positive tolerance it reaches the coefficient $1/(2C_2)$ within that tolerance, uniformly once both rectangle sides exceed a common threshold. [Finite-prime rectangle proof](rectangle-lower-bound.md)
+
+`marked_fiber_sharp` proves the paper's §4 marked-triple lemma. For every fixed $B\ge0$ and $\varepsilon>0$, every sufficiently large even $N$, every eligible $q$, every modified outer prime $r$ and every unordered auxiliary triple, the actual fiber is at most
+
+$$
+(1+\varepsilon)\frac{b_q U}{d\,a(\rho-a)}.
+$$
+
+`marked_row_cubic_upper` sums this inequality with the exact unordered-triple factor $1/6$. The direct upper rows, the modified base counts, the single-mark credit, the outer nonresidue prime sums and their passage to integrals still have to be combined to prove `DebitUpper`.
 
 ## Sources of the sharp sieve
 

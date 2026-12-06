@@ -7,6 +7,8 @@
 | 陈氏型移动窗（`1+2`） | 租约要求覆盖每个充分大的偶数和题面允许的全部窗口。现有 Lean 条件定理覆盖 `0<A≤4H`，需要筛下界与素数分布假设。其余远离原点的窗口仍需以窗长为尺度的估计。[租约核验](ours/P0-P1-核验.md) |
 | 中点临界窗的带符号计数 | 对截点 `y=0.185769`，Lean 已验证积分系数下界 `0.0000515753713`、精确 Rosser 主项和从 Timofeev 文献定理到 `SeedLower` 的推导。逐偶数带符号下界仍以 `TimofeevEstimate` 和扣项上界 `DebitUpper` 为前提。计数对象允许有三个及以上素因子的补数。[Lean 工程与复算说明](lean/midpoint-window/README.md) · [预印本](https://doi.org/10.5281/zenodo.24854295) |
 
+中点窗预印本 §4 的三标记扣项已在 Lean 中验证。固定外层素因子和三个无序辅助素因子后，逐偶数上界为 $(1+\varepsilon)b_q U/[d\,a(\rho-a)]$。对辅助三元组求和保留系数 $1/6$。完整的 `DebitUpper` 还需要基础行、单标记抵扣及外层素数和的估计。[三标记证明](lean/midpoint-window/MidpointMarkedSharp.lean) · [参考矩形的有限筛证明](lean/midpoint-window/rectangle-lower-bound.md)
+
 ## 移动窗租约的历史交接
 
 以下记录对应 `L-goldbach-cut-89dfc7f72cb5cca004c0d14f` 的例外集路线。§22 在 Dirichlet GRH 假设下控制例外集之外的误差，集内偶数的带符号估计仍是缺口。后续已修正主定理的奇异级数前提，并在筛权分解时留出固定幂余裕。涉及现行定理签名、适用窗口和预算时，请以 [P0–P1 核验](ours/P0-P1-核验.md) 为准。
