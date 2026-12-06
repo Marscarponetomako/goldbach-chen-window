@@ -9,6 +9,8 @@
 
 中点窗预印本 §4 的三标记扣项已在 Lean 中验证。固定外层素因子和三个无序辅助素因子后，逐偶数上界为 $(1+\varepsilon)b_q U/[d\,a(\rho-a)]$。对辅助三元组求和保留系数 $1/6$。完整的 `DebitUpper` 还需要基础行、单标记抵扣及外层素数和的估计。[三标记证明](lean/midpoint-window/MidpointMarkedSharp.lean) · [参考矩形的有限筛证明](lean/midpoint-window/rectangle-lower-bound.md)
 
+修订稿 §4 采用有限素数法验证同一个参考分母下界。Lean 也验证了原稿带截点标签的核绝对不可和。关于这个缺口、反例的适用范围和完整扣项剩余的分析输入，请见[核验说明](lean/midpoint-window/README.md#audit-of-the-rectangle-argument-in-4)。
+
 ## 移动窗租约的历史交接
 
 以下记录对应 `L-goldbach-cut-89dfc7f72cb5cca004c0d14f` 的例外集路线。§22 在 Dirichlet GRH 假设下控制例外集之外的误差，集内偶数的带符号估计仍是缺口。后续已修正主定理的奇异级数前提，并在筛权分解时留出固定幂余裕。涉及现行定理签名、适用窗口和预算时，请以 [P0–P1 核验](ours/P0-P1-核验.md) 为准。

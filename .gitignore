@@ -8,3 +8,4 @@ _finish.ps1
 _check.ps1
 _*.ps1
 _title.txt
+lean/midpoint-window/.lake/

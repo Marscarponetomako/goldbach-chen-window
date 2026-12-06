@@ -1,6 +1,6 @@
 # Lean companion to the signed midpoint-window bound
 
-This package accompanies *A double-sieve bound for a signed count in a short Goldbach window*. Its default targets are `MidpointSeedLower`, `MidpointDebitConvolution` and `MidpointMarkedSharp`. [Zenodo record 24854295](https://doi.org/10.5281/zenodo.24854295)
+This package accompanies *A double-sieve bound for a signed count in a short Goldbach window*. Its default targets cover the initial sieve, the weighted debit assembly and the kernel and reference-denominator audit. [Zenodo record 24854295](https://doi.org/10.5281/zenodo.24854295)
 
 ## What the kernel proves
 
@@ -70,13 +70,23 @@ $$
 
 `marked_row_cubic_upper` sums this inequality with the exact unordered-triple factor $1/6$. The direct upper rows, the modified base counts, the single-mark credit, the outer nonresidue prime sums and their passage to integrals still have to be combined to prove `DebitUpper`.
 
+## Audit of the rectangle argument in §4
+
+The first label `firstLabel P₀ Z p` vanishes above $Z$. The original manuscript applied an infinite convolution with that cutoff still in place. The exact label definitions are unchanged. `localMass_kernel_aboveZ` yields $1-1/p$, and `localAbs_aboveZ_eq` evaluates the corresponding absolute local mass. `paper_kernel_not_absolutely_summable` proves the global failure directly on the indices $(p,1)$, where the coefficient has absolute value $1/p$. It uses the divergence of the prime reciprocal sum. No signed sum is inferred for that kernel.
+
+`naive_equality_fails` distinguishes the unfiltered product of the two label weights from their coprime squarefree sum. At $(X,Y)=(2,2)$ with both labels constant one, the values are $4$ and $3$. The excess term is $(2,2)$. The theorem compares `fullPairSum` with `coprimeSqfreeSum`. It does not compare the coprime squarefree sum with the convolution of the correctly supported arithmetic coefficients. `pairWeight_eq_kern_divisors` gives the divisor identity on the coprime squarefree support for arbitrary labels.
+
+The proof of the actual reference denominator uses the finite-prime argument in the preceding section. `reference_denominator_sharp` proves the lower bound with coefficient $1/\mathfrak S(2)-\varepsilon$ and the real logarithm $\log(R/Z)$, with uniform integer endpoint thresholds. Independently, the cutoff-free Selberg labels have an absolutely summable kernel. `selberg_kern_mass_singular` identifies its mass with $1/\mathfrak S(2)$ and `selberg_normalized_convolution_limit` supplies its two-variable limit. The larger cutoff-free weights on the second coordinate at primes above $Z$ are not used as a lower bound for the actual denominator.
+
+The formalization of the final debit goes through `debit_le_base_add_cubic` and `debitUpper_of_remaining_rows`. Their two remaining analytic estimates are `RemainingDebitRows.base_credit` for the difference of the base rows and single-mark credit, and `RemainingDebitRows.outer_cubic` for the weighted sum of the explicit cubic envelope over the outer primes. The latter still includes the passage to the integral with the nonresidue restriction.
+
 ## Sources of the sharp sieve
 
 The `WorkbenchSuzuki01` through `WorkbenchSuzuki12` modules follow the source blocks of `RoughFifthMass.lean`, incorporating subfish-zhou/goldbach-lean at `9d4c3a4010d42aedd9e7231bf94386019cfffccc`, including work by Nous Research. `WorkbenchSuzuki13` carries the amplitude proof from `CentralPrimeAlmostPrimeSeven.lean`. `WorkbenchLocalProduct` reuses the local-product section of `RoughFifthMass.lean`, and `WorkbenchThirdMertens` uses the Mertens proof in `FareySemiprimeFactorRectangle.lean`. These workbench sources are pinned to `064e51fa1ca0f23779381a45da25e4ec4f2944fb`. The split follows complete upstream proof sections so the shared compiler can check them sequentially. [Pinned workbench tree](https://github.com/CGandGameEngineLearner/goldbach-proofs/tree/064e51fa1ca0f23779381a45da25e4ec4f2944fb/lean/Conjectures/Goldbach)
 
 ## Rebuild
 
-Use Lean `v4.36.0` (compiler `611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9`). The manifest pins mathlib to `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`. From the unpacked directory run
+Use Lean `v4.36.0` (compiler `611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9`). The manifest pins mathlib to `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`. The package name in `lakefile.toml` and `lake-manifest.json` is `midpoint_window`, since Lake `v4.36.0` rejects the hyphenated form. From the unpacked directory run
 
 ```sh
 lake exe cache get
